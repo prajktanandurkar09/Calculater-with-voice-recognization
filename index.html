@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <link rel="stylesheet" type="text/css" href="style.css">
+  <title>Calculator</title>
+</head>
+<body>
+  
+  <h1>Faster Calculations, No Headaches!</h1>
+  
+  <div class="calculator">
+    <input type="text" placeholder="0" id="input" readonly>
+    
+    <div> 
+      <button  id="voiceBtn">Voice Input</button>
+    </div>
+
+    <div>
+      <button class="operator">AC</button>
+      <button class="operator">DEL</button>
+      <button class="operator">%</button>
+      <button class="operator">/</button>
+    </div>
+    <div>
+      <button>7</button>
+      <button>8</button>
+      <button>9</button>
+      <button class="operator">*</button>
+    </div>
+    <div>
+      <button>4</button>
+      <button>5</button>
+      <button>6</button>
+      <button class="operator">-</button>
+    </div>
+    <div>
+      <button>1</button>
+      <button>2</button>
+      <button>3</button>
+      <button class="operator">+</button>
+    </div>
+    <div>
+      <button>00</button>
+      <button>0</button>
+      <button class="operator">.</button>
+      <button class="eqbut">=</button>
+    </div>
+  </div>
+
+  <script>
+    let input = document.getElementById("input");
+    let buttons = document.querySelectorAll(".calculator button");
+
+    let string = "";
+
+    buttons.forEach(button => {
+      button.addEventListener("click", (e) => {
+        let btnValue = e.target.innerText;
+
+        if (btnValue === "=") {
+          try {
+            string = eval(string);
+            input.value = string;
+          } catch {
+            input.value = "Error";
+            string = "";
+          }
+        } 
+        else if (btnValue === "AC") {
+          string = "";
+          input.value = string;
+        } 
+        else if (btnValue === "DEL") {
+          string = string.slice(0, -1);
+          input.value = string;
+        } 
+        else if (btnValue === "Voice Input") {
+          // Ignore click on voice button here (handled below)
+          return;
+        } 
+        else {
+          string += btnValue;
+          input.value = string;
+        }
+      });
+    });
+
+    // Voice Recognition Setup
+    const SpeechRecognition = window.SpeechRecognition || window.webkitSpeechRecognition;
+
+    if (SpeechRecognition) {
+      const recognition = new SpeechRecognition();
+      recognition.lang = 'en-US';
+      recognition.continuous = false;
+      recognition.interimResults = false;
+
+      const voiceBtn = document.getElementById("voiceBtn");
+
+      voiceBtn.addEventListener("click", () => {
+        recognition.start();
+        input.value = "Listening...";
+        voiceBtn.textContent = " Listening...";
+      });
+
+      recognition.addEventListener("result", (event) => {
+        let voiceText = event.results[0][0].transcript.toLowerCase();
+
+        // Convert spoken words to math symbols
+        let expression = voiceText
+          .replace(/plus/g, '+')
+          .replace(/minus/g, '-')
+          .replace(/into|times|multiply by/g, '*')
+          .replace(/divide by|by/g, '/')
+          .replace(/x/g, '*')
+          .replace(/ /g, '');
+
+        // Evaluate expression
+        try {
+          let output = eval(expression);
+          if (!isNaN(output)) {
+            string = output.toString();
+            input.value = string;
+          } else {
+            input.value = "Invalid Expression";
+          }
+        } catch {
+          input.value = "Error";
+        }
+
+        voiceBtn.textContent = "Voice Input";
+      });
+
+      recognition.addEventListener("end", () => {
+        voiceBtn.textContent = "Voice Input";
+      });
+    } else {
+      alert("Speech Recognition not supported in this browser.");
+    }
+  </script>
+</body>
+</html>
