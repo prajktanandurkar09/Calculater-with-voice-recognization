@@ -99,3 +99,105 @@ h1 {
 #voiceBtn:hover{
 	background-color: #ffffff81;
 }
+/* 🌐 Responsive Design Section */
+@media (max-width: 1024px) {
+  .calculator {
+    width: 40%;
+    padding: 15px;
+  }
+
+  input {
+    font-size: 30px;
+    padding: 20px;
+  }
+
+  button {
+    width: 55px;
+    height: 55px;
+    font-size: 18px;
+    margin: 8px;
+  }
+
+  h1 {
+    font-size: 1.8rem;
+  }
+}
+
+@media (max-width: 768px) {
+  .calculator {
+    width: 60%;
+    padding: 15px;
+  }
+
+  input {
+    font-size: 26px;
+  }
+
+  button {
+    width: 50px;
+    height: 50px;
+    font-size: 16px;
+    margin: 8px;
+  }
+
+  #voiceBtn {
+    width: 100%;
+    font-size: 14px;
+    height: 40px;
+  }
+
+  h1 {
+    font-size: 1.6rem;
+    text-align: center;
+  }
+}
+
+@media (max-width: 480px) {
+  .calculator {
+    width: 90%;
+    padding: 10px;
+  }
+
+  input {
+    font-size: 22px;
+    padding: 16px;
+  }
+
+  button {
+    width: 45px;
+    height: 45px;
+    font-size: 14px;
+    margin: 6px;
+  }
+
+  #voiceBtn {
+    width: 100%;
+    height: 38px;
+    font-size: 13px;
+  }
+
+  h1 {
+    font-size: 1.4rem;
+    margin-bottom: 15px;
+  }
+}
+
+@media (max-width: 360px) {
+  .calculator {
+    width: 95%;
+  }
+
+  input {
+    font-size: 20px;
+  }
+
+  button {
+    width: 40px;
+    height: 40px;
+    font-size: 13px;
+  }
+
+  h1 {
+    font-size: 1.2rem;
+  }
+}
